@@ -33,7 +33,7 @@
 #define SA_RESTART 0
 #endif
 
-sigjmp_buf to_main;
+extern sigjmp_buf to_main;
 
 /* #define PCHIST */			/* PC history code */
 
@@ -77,12 +77,12 @@ typedef union
 #ifndef MEMPAGES
 #define MEMPAGES 3000
 #endif
-word36 memarray[MEMPAGES * 512]; /* Main memory */
-addr10 pc;			/* Program counter, low 18 bits */
-addr10 pcsection;		/* PC section number, shifted left 18 */
-addr10 prev_pcsection;		/* Same as above, but for prev section */
-int pcflags;			/* PC flags, shifted into the right place */
-int trapflags;			/* Trap 0 and Trap 1 */
+extern word36 memarray[MEMPAGES * 512]; /* Main memory */
+extern addr10 pc;			/* Program counter, low 18 bits */
+extern addr10 pcsection;		/* PC section number, shifted left 18 */
+extern addr10 prev_pcsection;		/* Same as above, but for prev section */
+extern int pcflags;			/* PC flags, shifted into the right place */
+extern int trapflags;			/* Trap 0 and Trap 1 */
 #define PC_OV	010000		/* Overflow */
 #define PC_CRY0	004000		/* Carry 0 */
 #define PC_CRY1	002000		/* Carry 1 */
@@ -116,16 +116,16 @@ extern int setting_pc;
 extern void (*opdisp[01000]) PARAMS ((int ac, addr10 ea));
 
 /* Accumulators */
-word36 acfile[8 * 16];		/* ac's (8 blocks worth) */
-word36 *currentacblock;		/* The current AC block */
-word36 *prevacblock;		/* Previous context AC block */
-word36 *mem_acblock;		/* AC's when referenced as memory (used
+extern word36 acfile[8 * 16];		/* ac's (8 blocks worth) */
+extern word36 *currentacblock;		/* The current AC block */
+extern word36 *prevacblock;		/* Previous context AC block */
+extern word36 *mem_acblock;		/* AC's when referenced as memory (used
 				   for pxct 4). */
-word36 *mem_acblock_1;		/* AC's when referenced as memory (used
+extern word36 *mem_acblock_1;		/* AC's when referenced as memory (used
 				   for pxct 1). */
-word36 *mem_acblock_2;		/* AC's when referenced as memory (used
+extern word36 *mem_acblock_2;		/* AC's when referenced as memory (used
 				   for pxct 2). */
-word36 *ea_acblock;		/* AC's when referenced during ea calc (used
+extern word36 *ea_acblock;		/* AC's when referenced during ea calc (used
 				   for pxct). */
 
 /* Interrupt definitions */
@@ -148,11 +148,11 @@ word36 *ea_acblock;		/* AC's when referenced during ea calc (used
 #define PISYSOFF      0000400
 #define PISYSON       0000200
 
-int ppireq;			/* Program requested interrupts (really, the
+extern int ppireq;			/* Program requested interrupts (really, the
 				   upper half of the coni pi, */
-int piconi;			/* PI coni/cono bits */
+extern int piconi;			/* PI coni/cono bits */
 
-volatile int interrupt;		/* Next int level to service if >= 0, no int
+extern volatile int interrupt;		/* Next int level to service if >= 0, no int
 				   pending if < 0 */
 
 /* DTE device */
@@ -161,14 +161,14 @@ volatile int interrupt;		/* Next int level to service if >= 0, no int
 #define DTETO10DB     0001000	/* To-10 doorbell */
 #define DTEPIENB      0000020	/* Set PI level */
 
-int dteconi;			/* DTE bits */
+extern int dteconi;			/* DTE bits */
 
 /* MTR device */
 
-int mtrconi;
+extern int mtrconi;
 
 #define BLOCKEDSIGS {SIGIO, SIGALRM, SIGVTALRM, SIGUSR1}
-sigset_t blockedsigs;
+extern sigset_t blockedsigs;
 
 /* Device control block */
 
@@ -243,13 +243,13 @@ void CONCAT4 (i_,OP,_,DEVNAME)(ea) \
 
 /* PAG device */
 
-int pagerconi;			/* Pager coni/cono bits (PAG device*/
+extern int pagerconi;			/* Pager coni/cono bits (PAG device*/
 #define PAGKL 040000		/* KL pager */
 #define PAGENA 020000		/* Pager enabled */
 #define PAGEBR 017777		/* Exec base register */
 
-int pagerdataihigh;		/* Upper 18 bits of pager datai */
-int pagerdatailow;		/* Lower 18 bits of pager datai */
+extern int pagerdataihigh;		/* Upper 18 bits of pager datai */
+extern int pagerdatailow;		/* Lower 18 bits of pager datai */
 
 #define PAGSELECTACBLOCKS 0400000
 #define PAGSELECTPCS      0200000 /* Select previous context section */
@@ -1093,7 +1093,7 @@ typedef struct _config
 
 typedef char * Config_ptr;
 
-Config_t cfg;			/* Global config pointer for kx10.config */
+extern Config_t cfg;			/* Global config pointer for kx10.config */
 
 Config_t ConfigFileOpen PARAMS ((const char *filename));
 char *ConfigGetString PARAMS ((const Config_t config, Config_ptr *pptr, const char *name));

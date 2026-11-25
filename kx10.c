@@ -22,6 +22,32 @@
 #include <sys/mman.h>
 #include <errno.h>
 
+/* Single storage owner for the CPU, pager and configuration state. */
+sigjmp_buf to_main;
+word36 memarray[MEMPAGES * 512];
+addr10 pc;
+addr10 pcsection;
+addr10 prev_pcsection;
+int pcflags;
+int trapflags;
+word36 acfile[8 * 16];
+word36 *currentacblock;
+word36 *prevacblock;
+word36 *mem_acblock;
+word36 *mem_acblock_1;
+word36 *mem_acblock_2;
+word36 *ea_acblock;
+int ppireq;
+int piconi;
+volatile int interrupt;
+int dteconi;
+int mtrconi;
+sigset_t blockedsigs;
+int pagerconi;
+int pagerdataihigh;
+int pagerdatailow;
+Config_t cfg;
+
 #if 0
 word36 zero36 = {0,0};
 word36 one36 = {0777777,0777777};

@@ -27,7 +27,7 @@ SRCDIR=@srcdir@
 #	-DDISK_PROFILE	- Generate stats on disk reads and write
 #	-DPC_PROFILE	- Generate stats on PC vm page cache
 
-CFLAGS=@CFLAGS@ -I.
+CFLAGS=@CFLAGS@ -std=gnu89 -I.
 
 LIBS=@LIBS@
 

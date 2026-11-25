@@ -23,6 +23,9 @@
 #include <net/if.h>
 #include <netinet/in.h>
 #include <netinet/if_ether.h>
+#if defined(__linux__)
+#include <netinet/ether.h>
+#endif
 #include <netdb.h>
 #include <stdio.h>
 #include <string.h>
