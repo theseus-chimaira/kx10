@@ -13,3 +13,10 @@ i_boole.c
 i_hword.c
 i_skippy.c
 i_txxx.c
+
+# Additional generated build/test output (v1)
+/build-*/
+/config.status
+/config.log
+__pycache__/
+*.pyc
