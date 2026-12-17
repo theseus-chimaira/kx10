@@ -1,7 +1,6 @@
 *~
 *.o
 kx10
-Makefile
 config.cache
 config.h
 config.log
@@ -20,3 +19,5 @@ i_txxx.c
 /config.log
 __pycache__/
 *.pyc
+
+/.build/
